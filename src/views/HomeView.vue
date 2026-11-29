@@ -1,99 +1,59 @@
 <template>
-  <main class="home">
-    <section class="hero">
-      <p class="status"><span class="status__dot" aria-hidden="true" />{{ today }}</p>
-      <h1 class="title">Plan it. Do it.</h1>
-      <p class="lead">Keep track of what's next, what's in motion and what's done.</p>
-    </section>
+  <main class="home" tabindex="-1">
+    <div class="intro">
+      <h1 class="title">Board</h1>
+      <p class="summary">
+        {{ store.columns.length }} {{ store.columns.length === 1 ? 'list' : 'lists' }} ·
+        {{ store.cardCount }} {{ store.cardCount === 1 ? 'card' : 'cards' }}
+      </p>
+    </div>
 
-    <section class="board-section" aria-label="Board">
-      <KanbanBoard />
-    </section>
+    <KanbanBoard />
   </main>
 </template>
 
 <script setup lang="ts">
 import KanbanBoard from '@/components/KanbanBoard.vue'
+import { useBoardStore } from '@/stores/board'
 
-const today = new Date().toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-})
+const store = useBoardStore()
 </script>
 
 <style scoped lang="scss">
-// lets the board section stretch down to the footer
-.home {
-  display: flex;
-  flex-direction: column;
+.home:focus {
+  outline: none;
 }
 
-.hero {
+.intro {
   @include container;
-  padding-block: clamp(4rem, 10vw, 7rem) clamp(3rem, 6vw, 4.5rem);
-}
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 64px;
+  padding-bottom: 32px;
 
-.status {
-  @include label;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  color: $ink-2;
-
-  &__dot {
-    position: relative;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background-color: $accent;
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background-color: $accent;
-      // 2 × 2.4s: stops before 5s, so no pause control is needed (WCAG 2.2.2)
-      animation: pulse 2.4s $ease 2;
-    }
+  @include screenSize768 {
+    padding-top: 40px;
+    padding-bottom: 24px;
   }
 }
 
 .title {
-  max-width: 18ch;
-  margin-top: 1.75rem;
-  font-size: clamp(2.375rem, 6.4vw, 4.75rem);
-  font-weight: 500;
-  line-height: 1.02;
+  font-size: $font-size-3xl;
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.03em;
-  text-wrap: balance;
-}
 
-.lead {
-  max-width: 52ch;
-  margin-top: 1.75rem;
-  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
-  line-height: 1.55;
-  color: $ink-2;
-  text-wrap: pretty;
-}
-
-.board-section {
-  flex: 1;
-  padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(3rem, 6vw, 4.5rem);
-  border-top: 1px solid $line;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.6;
+  @include screenSize480 {
+    font-size: 32px;
   }
-  70%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
+}
+
+.summary {
+  font-size: $font-size-sm;
+  color: $text-muted;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 </style>
