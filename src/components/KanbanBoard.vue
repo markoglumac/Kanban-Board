@@ -1,120 +1,198 @@
 <template>
-  <div class="kanban-board">
-    <div class="kanban-board__track">
-      <KanbanColumn
-        v-for="(column, i) in store.columns"
-        :key="column.id"
-        :column="column"
-        :index="i"
-      />
-
-      <div v-if="adding" class="kanban-board__add-form">
-        <span class="kanban-board__add-label">New list</span>
-        <input
-          v-model="newTitle"
-          class="field kanban-board__input"
-          placeholder="e.g. Backlog"
-          autofocus
-          @keydown.enter="confirmAdd"
-          @keydown.esc="cancelAdd"
-        />
-        <div class="kanban-board__add-actions">
-          <button class="btn btn--primary" @click="confirmAdd">Add list</button>
-          <button class="btn btn--ghost" @click="cancelAdd">Cancel</button>
-        </div>
-      </div>
-
-      <button v-else class="kanban-board__add-btn" @click="adding = true">
-        + Add another list
+  <div v-if="store.columns.length === 0 && !adding" class="empty">
+    <div class="empty__inner">
+      <p class="empty__title">No lists yet</p>
+      <p class="empty__text">Lists hold your cards. Start with one, such as "To do".</p>
+      <button class="btn" @click="startAdd">
+        <AppIcon name="plus" />
+        Add a list
       </button>
     </div>
   </div>
+
+  <div v-else class="board">
+    <ul class="board__track" aria-label="Lists">
+      <li v-for="column in store.columns" :key="column.id" class="board__item">
+        <KanbanColumn :column="column" />
+      </li>
+
+      <li class="board__item">
+        <form v-if="adding" class="add-form" @submit.prevent="confirmAdd">
+          <label class="add-form__label" for="new-list-title">List name</label>
+          <input
+            id="new-list-title"
+            ref="inputRef"
+            v-model="newTitle"
+            class="field"
+            placeholder="e.g. Backlog"
+            autocomplete="off"
+            @keydown.esc="cancelAdd"
+          />
+          <div class="add-form__actions">
+            <button type="submit" class="btn" :disabled="!newTitle.trim()">Add list</button>
+            <button type="button" class="btn btn--ghost" @click="cancelAdd">Cancel</button>
+          </div>
+        </form>
+
+        <button v-else ref="addButtonRef" class="add-list" @click="startAdd">
+          <AppIcon name="plus" />
+          Add a list
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <CardModal v-if="openCard" :card="openCard.card" :column-id="openCard.column.id" @close="closeCard" />
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useBoardStore } from '@/stores/board'
+import AppIcon from './AppIcon.vue'
+import CardModal from './CardModal.vue'
 import KanbanColumn from './KanbanColumn.vue'
 
 const store = useBoardStore()
 
 const adding = ref(false)
 const newTitle = ref('')
+const inputRef = ref<HTMLInputElement | null>(null)
+const addButtonRef = ref<HTMLButtonElement | null>(null)
 
-function confirmAdd() {
-  const title = newTitle.value.trim()
-  if (title) store.addColumn(title)
-  cancelAdd()
+const openCard = computed(() => (store.openCardId ? store.findCard(store.openCardId) : null))
+
+async function startAdd() {
+  adding.value = true
+  await nextTick()
+  inputRef.value?.focus()
 }
 
-function cancelAdd() {
+async function confirmAdd() {
+  const title = newTitle.value.trim()
+  if (!title) return
+  store.addColumn(title)
+  newTitle.value = ''
+  // stay in the form so several lists can be added in a row
+  await nextTick()
+  inputRef.value?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  inputRef.value?.focus()
+}
+
+async function cancelAdd() {
   adding.value = false
   newTitle.value = ''
+  await nextTick()
+  addButtonRef.value?.focus()
+}
+
+// The card may have moved lists while the dialog was open, so find its
+// open button again rather than relying on the browser's focus restore.
+async function closeCard() {
+  const id = store.openCardId
+  store.openCardId = null
+  await nextTick()
+  if (id) document.querySelector<HTMLElement>(`[data-card-id="${id}"] .card__open`)?.focus()
 }
 </script>
 
 <style scoped lang="scss">
-.kanban-board {
+.board {
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-color: $line-strong transparent;
+  overscroll-behavior-x: contain;
+  scrollbar-color: $bg-hover transparent;
 
   @include screenSize768 {
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: $gutter;
+    scroll-padding-inline: 20px;
   }
 
   &__track {
     display: flex;
     align-items: flex-start;
-    gap: 1.5rem;
+    gap: 16px;
     width: max-content;
-    // first list lines up with the hero text, the board runs past it on the right
-    padding: 0.25rem $gutter 1.5rem max(#{$gutter}, calc((100% - #{$content-width}) / 2));
-  }
+    // first list lines up with the page title; the board runs past it on the right
+    padding: 0 $gutter 24px max(#{$gutter}, calc((100vw - #{$content-width}) / 2 + #{$gutter}));
 
-  &__add-btn {
-    width: 272px;
-    flex-shrink: 0;
-    min-height: 2.75rem;
-    padding: 0.875rem 1.125rem;
-    border: 1px dashed $line-strong;
-    border-radius: $radius-lg;
-    background: transparent;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: $ink-2;
-    text-align: left;
-    cursor: pointer;
-    transition:
-      color 0.2s $ease,
-      border-color 0.2s $ease;
+    @include screenSize768 {
+      gap: 12px;
+      padding-inline: 20px;
+    }
 
-    &:hover {
-      border-color: $ink;
-      color: $ink;
+    @include screenSize480 {
+      padding-inline: 16px;
     }
   }
 
-  &__add-form {
-    width: 272px;
+  &__item {
     flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+}
+
+.add-list {
+  @include button-ghost;
+  justify-content: flex-start;
+  width: $column-width;
+  height: 48px;
+  padding: 0 16px;
+  border-color: $border;
+  border-radius: $radius-lg;
+
+  @include screenSize768 {
+    width: min(82vw, #{$column-width});
+  }
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: $column-width;
+  padding: 12px;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  background: $bg-secondary;
+
+  @include screenSize768 {
+    width: min(82vw, #{$column-width});
+  }
+
+  &__label {
+    font-size: $font-size-sm;
+    color: $text-muted;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+}
+
+.empty {
+  @include container;
+
+  &__inner {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
-    border: 1px solid $line;
+    align-items: center;
+    gap: 8px;
+    padding: 64px 24px;
+    border: 1px dashed $border-strong;
     border-radius: $radius-lg;
-    background: $surface;
+    text-align: center;
   }
 
-  &__add-label {
-    @include label;
+  &__title {
+    font-size: 16px;
+    font-weight: 500;
   }
 
-  &__add-actions {
-    display: flex;
-    gap: 0.5rem;
+  &__text {
+    max-width: 40ch;
+    margin-bottom: 16px;
+    font-size: $font-size-md;
+    color: $text-secondary;
   }
 }
 </style>

@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: Kanban Board",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "canonical": "#0b0b0c",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#141416",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "raised": {
+        "role": "neutral",
+        "displayName": "Raised",
+        "canonical": "#1c1c1f",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "raised-hover": {
+        "role": "neutral",
+        "displayName": "Raised Hover",
+        "canonical": "#232327",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#141416",
+          "#1c1c1f",
+          "#232327",
+          "#3a3a40",
+          "#5c5c64",
+          "#8a8a93",
+          "#c4c4ca"
+        ]
+      },
+      "text-primary": {
+        "role": "neutral",
+        "displayName": "Text Primary",
+        "canonical": "#ededef",
+        "tonalRamp": [
+          "#26262a",
+          "#44444a",
+          "#66666e",
+          "#8a8a93",
+          "#acacb3",
+          "#cdcdd2",
+          "#ededef",
+          "#ffffff"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Text Secondary",
+        "canonical": "#a1a1aa",
+        "tonalRamp": [
+          "#26262a",
+          "#44444a",
+          "#66666e",
+          "#84848d",
+          "#a1a1aa",
+          "#bdbdc4",
+          "#d8d8dd",
+          "#f1f1f3"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Text Muted",
+        "canonical": "#7f7f88",
+        "tonalRamp": [
+          "#1f1f23",
+          "#38383d",
+          "#525259",
+          "#68686f",
+          "#7f7f88",
+          "#9d9da5",
+          "#c0c0c6",
+          "#e4e4e8"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255, 255, 255, 0.08)",
+        "tonalRamp": [
+          "rgba(255,255,255,0.04)",
+          "rgba(255,255,255,0.06)",
+          "rgba(255,255,255,0.08)",
+          "rgba(255,255,255,0.10)",
+          "rgba(255,255,255,0.14)",
+          "rgba(255,255,255,0.22)",
+          "rgba(255,255,255,0.40)",
+          "rgba(255,255,255,0.60)"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "rgba(255, 255, 255, 0.14)",
+        "tonalRamp": [
+          "rgba(255,255,255,0.04)",
+          "rgba(255,255,255,0.06)",
+          "rgba(255,255,255,0.08)",
+          "rgba(255,255,255,0.10)",
+          "rgba(255,255,255,0.14)",
+          "rgba(255,255,255,0.22)",
+          "rgba(255,255,255,0.40)",
+          "rgba(255,255,255,0.60)"
+        ]
+      },
+      "error-coral": {
+        "role": "semantic",
+        "displayName": "Error Coral",
+        "canonical": "#f87171",
+        "tonalRamp": [
+          "#3d1414",
+          "#5f1f1f",
+          "#8a2c2c",
+          "#b83c3c",
+          "#e05555",
+          "#f87171",
+          "#fba5a5",
+          "#fdd6d6"
+        ]
+      },
+      "label-green": {
+        "role": "tertiary",
+        "displayName": "Label Green",
+        "canonical": "#34d399",
+        "tonalRamp": [
+          "#0d3526",
+          "#15543d",
+          "#1d7454",
+          "#24946b",
+          "#2cb382",
+          "#34d399",
+          "#7be2bd",
+          "#c2f2e0"
+        ]
+      },
+      "label-blue": {
+        "role": "tertiary",
+        "displayName": "Label Blue",
+        "canonical": "#60a5fa",
+        "tonalRamp": [
+          "#18293e",
+          "#264264",
+          "#355b8a",
+          "#4373af",
+          "#528cd4",
+          "#60a5fa",
+          "#98c4fc",
+          "#cfe4fe"
+        ]
+      },
+      "label-violet": {
+        "role": "tertiary",
+        "displayName": "Label Violet",
+        "canonical": "#a78bfa",
+        "tonalRamp": [
+          "#2a233e",
+          "#433864",
+          "#5c4c8a",
+          "#7561af",
+          "#8e76d4",
+          "#a78bfa",
+          "#c6b4fc",
+          "#e5dcfe"
+        ]
+      },
+      "label-pink": {
+        "role": "tertiary",
+        "displayName": "Label Pink",
+        "canonical": "#f472b6",
+        "tonalRamp": [
+          "#3d1c2e",
+          "#622e49",
+          "#863f64",
+          "#ab507f",
+          "#cf619b",
+          "#f472b6",
+          "#f8a3d0",
+          "#fcd5e9"
+        ]
+      },
+      "label-amber": {
+        "role": "tertiary",
+        "displayName": "Label Amber",
+        "canonical": "#fbbf24",
+        "tonalRamp": [
+          "#3f3009",
+          "#644c0e",
+          "#8a6914",
+          "#b08619",
+          "#d5a21f",
+          "#fbbf24",
+          "#fcd571",
+          "#feecbd"
+        ]
+      },
+      "label-grey": {
+        "role": "tertiary",
+        "displayName": "Label Grey",
+        "canonical": "#a1a1aa",
+        "tonalRamp": [
+          "#26262a",
+          "#44444a",
+          "#66666e",
+          "#84848d",
+          "#a1a1aa",
+          "#bdbdc4",
+          "#d8d8dd",
+          "#f1f1f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The page title, \"Board\"."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The card title in the details dialog."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "List and card titles, buttons, fields and dialog section headings."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Board summary, saved note and footer credit, with tabular figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 24px 48px -16px rgba(0, 0, 0, 0.7)",
+        "purpose": "Card details dialog over the board. The only resting shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Reveals of hover-only controls."
+      },
+      {
+        "name": "duration-fast",
+        "value": "120ms",
+        "purpose": "Color, background, border and opacity changes on controls."
+      },
+      {
+        "name": "drag-sort",
+        "value": "150ms",
+        "purpose": "Cards sliding aside while a card is dragged; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per form or view: Add card, Add list, Save, Done.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg>Add card</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; background: #ededef; color: #0b0b0c; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 120ms; } .ds-btn-primary:hover { background: #ffffff; } .ds-btn-primary:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions: Add label, Delete in the list confirmation.",
+      "html": "<button class=\"ds-btn-secondary\">Add label</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: #1c1c1f; color: #ededef; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 120ms, border-color 120ms; } .ds-btn-secondary:hover { background: #232327; border-color: rgba(255,255,255,0.14); } .ds-btn-secondary:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Cancel, Add a card, Add a list, Delete card.",
+      "html": "<button class=\"ds-btn-ghost\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>Cancel</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px 0 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #a1a1aa; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1; cursor: pointer; transition: background-color 120ms, color 120ms; } .ds-btn-ghost:hover { background: #1c1c1f; color: #ededef; } .ds-btn-ghost:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Inputs, textareas and the List select in the card dialog.",
+      "html": "<input class=\"ds-field\" placeholder=\"What needs doing?\" aria-label=\"Card title\" />",
+      "css": ".ds-field { width: 260px; height: 40px; padding: 9px 12px; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; background: #141416; color: #ededef; font-family: Geist, ui-sans-serif, system-ui, sans-serif; font-size: 14px; } .ds-field::placeholder { color: #7f7f88; } .ds-field:hover { border-color: rgba(255,255,255,0.22); } .ds-field:focus { outline: none; border-color: rgba(255,255,255,0.4); background: #1c1c1f; }"
+    },
+    {
+      "name": "List and Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The signature component: a list column holding cards with a drag handle, label chips, title and a notes line.",
+      "html": "<div class=\"ds-list\"><div class=\"ds-list-head\"><span>To do</span><span class=\"ds-count\">2</span></div><div class=\"ds-card\"><svg class=\"ds-grip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"5\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"19\" r=\"1\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"19\" r=\"1\"/></svg><div><span class=\"ds-chip\"><i style=\"background:#a78bfa\"></i>Design</span><p class=\"ds-card-title\">Design the UI</p><p class=\"ds-meta\">Notes</p></div></div><div class=\"ds-card\"><svg class=\"ds-grip\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"5\" r=\"1\"/><circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"9\" cy=\"19\" r=\"1\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"19\" r=\"1\"/></svg><div><p class=\"ds-card-title\">Set up project</p></div></div></div>",
+      "css": ".ds-list { width: 288px; padding: 8px; display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: #141416; font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #ededef; } .ds-list-head { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; font-size: 14px; font-weight: 600; } .ds-count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #232327; color: #a1a1aa; font-size: 12px; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; } .ds-card { display: flex; align-items: flex-start; gap: 6px; padding: 10px 8px 10px 6px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: #1c1c1f; } .ds-card:hover { background: #232327; border-color: rgba(255,255,255,0.14); } .ds-grip { color: #7f7f88; margin-top: 3px; flex-shrink: 0; } .ds-chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; margin-bottom: 8px; border-radius: 999px; background: #141416; color: #a1a1aa; font-size: 12px; font-weight: 500; } .ds-chip i { width: 8px; height: 8px; border-radius: 50%; } .ds-card-title { margin: 0; font-size: 14px; font-weight: 500; line-height: 1.45; } .ds-meta { margin: 6px 0 0; font-size: 12px; color: #7f7f88; }"
+    },
+    {
+      "name": "Delete Confirmation",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Inline confirmation before deleting a list that still has cards.",
+      "html": "<div class=\"ds-error\"><p class=\"ds-error-title\">Delete this list and its 2 cards?</p></div>",
+      "css": ".ds-error { max-width: 560px; padding: 24px; border: 1px solid rgba(248,113,113,0.25); border-radius: 12px; background: rgba(248,113,113,0.06); font-family: Geist, ui-sans-serif, system-ui, sans-serif; color: #ededef; } .ds-error-title { margin: 0; font-weight: 500; } .ds-error-text { margin: 2px 0 0; font-size: 14px; color: #a1a1aa; } .ds-error-retry { margin-top: 16px; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; background: #1c1c1f; color: #ededef; font: 500 14px/1 Geist, ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 120ms, border-color 120ms; } .ds-error-retry:hover { background: #232327; border-color: rgba(255,255,255,0.14); } .ds-error-retry:focus-visible { outline: 2px solid #ededef; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Board",
+    "overview": "The room is near-black, neutral and quiet, and the only saturated thing in view is what the user put there: the colored dots on their labels. Everything the interface draws itself is a shade of grey. This is the Movie Search system (the Dark Auditorium) carried over to a task tool: the same palette, Geist type, buttons, radii, motion and rules, with labels in place of posters.",
+    "keyCharacteristics": [
+      "Near-black neutral canvas; user-picked label colors provide all the saturated color.",
+      "One sans-serif family; hierarchy through weight, size and tight tracking on headings.",
+      "Flat surfaces in tonal steps with hairline borders; one shadow, on the card dialog.",
+      "Soft 6–12px corners; fully round only for badges, label chips and swatches.",
+      "No UI accent color. Focus, selection and primary actions use Text Primary.",
+      "Quick, small motion (120–200ms) that respects reduced-motion settings."
+    ],
+    "rules": [
+      {
+        "name": "The Labels Are the Only Color Rule",
+        "section": "colors",
+        "body": "All saturated color on the board comes from labels the user created. If a new element needs color to be understood, rethink its hierarchy before reaching for a hue."
+      },
+      {
+        "name": "The Dot, Not the Fill Rule",
+        "section": "colors",
+        "body": "A label's color shows as a small dot on a neutral chip, never as a colored chip background or colored text."
+      },
+      {
+        "name": "The No Costume Type Rule",
+        "section": "typography",
+        "body": "No serif display faces, monospace labels, uppercase tracking, eyebrows or italics for mood."
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "section": "typography",
+        "body": "Counts and anything that changes use tabular figures."
+      },
+      {
+        "name": "The Flat by Default Rule",
+        "section": "elevation",
+        "body": "Surfaces carry no shadow at rest. A new shadow needs a reason as strong as the dialog's."
+      }
+    ],
+    "dos": [
+      "Do let label dots carry the color.",
+      "Do keep one primary button per form or view.",
+      "Do keep a visible 2px Text Primary focus outline on every interactive element.",
+      "Do offer a non-drag way to do anything dragging does.",
+      "Do return focus to where the user was after closing a form or the dialog.",
+      "Do keep transitions between 120 and 200ms and honor prefers-reduced-motion.",
+      "Do use tabular figures for counts.",
+      "Do write sentence-case, plain copy."
+    ],
+    "donts": [
+      "Don't bring back the old look: no marketing hero, eyebrows, pulsing dots, list numbers or green accent hovers.",
+      "Don't add a UI accent color.",
+      "Don't color chips, cards or text with the label palette; use the dot.",
+      "Don't use glassmorphism or gradients; blur only on the sticky top bar.",
+      "Don't add shadows to lists, cards, buttons or fields at rest.",
+      "Don't use text darker than Text Muted on Canvas.",
+      "Don't nest interactive elements.",
+      "Don't use emoji or Unicode symbols as icons."
+    ]
+  }
+}
